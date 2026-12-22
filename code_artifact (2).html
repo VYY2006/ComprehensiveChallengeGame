@@ -1,0 +1,2246 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>智慧新生活：全方位挑戰館｜來學華語第六冊第二課</title>
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --surface-soft: #f0f5f2;
+      --text: #16242b;
+      --muted: #52636b;
+      --border: #d5e1da;
+      --primary: #0f766e;
+      --primary-dark: #0b5a54;
+      --primary-light: #e6f4f1;
+      --accent: #ea580c;
+      --accent-light: #fff1e8;
+      --sky: #0284c7;
+      --sky-light: #e6f4fd;
+      --success: #15803d;
+      --success-bg: #e7f8ee;
+      --danger: #b91c1c;
+      --danger-bg: #fdecec;
+      --warn: #b45309;
+      --warn-bg: #fef6e0;
+      --radius: 18px;
+      --radius-sm: 12px;
+      --shadow: 0 8px 24px rgba(15, 41, 38, 0.08);
+      --shadow-sm: 0 3px 10px rgba(15, 41, 38, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(180deg, #eef6f3 0%, #f7f9f7 60%, #fef7f0 100%);
+      color: var(--text);
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    /* Top Sticky Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 12px rgba(15, 41, 38, 0.05);
+    }
+
+    .topbar-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      padding: 2px 4px;
+      color: var(--text);
+      text-align: left;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0f766e, #0284c7);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(15, 118, 110, 0.25);
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.02rem;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .top-stats {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .pill.score {
+      background: var(--accent-light);
+      border-color: #f8cdb0;
+      color: #c2410c;
+    }
+
+    .pill.btn {
+      cursor: pointer;
+      transition: transform 0.12s, background 0.15s;
+    }
+
+    .pill.btn:hover {
+      background: var(--surface-soft);
+    }
+
+    .pill.btn:active {
+      transform: scale(0.96);
+    }
+
+    .progress-wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 16px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: #e1ebe6;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0f766e, #0284c7, #ea580c);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .progress-text {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    .view {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero / Home */
+    .hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0e6f86 58%, #0284c7 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      font-weight: 900;
+      letter-spacing: 0.5px;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: clamp(0.92rem, 2.2vw, 1.05rem);
+      opacity: 0.94;
+      max-width: 720px;
+    }
+
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 820px) {
+      .module-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .module-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s;
+    }
+
+    .module-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow);
+    }
+
+    .module-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+    }
+
+    .m1-icon { background: var(--primary-light); color: var(--primary); }
+    .m2-icon { background: var(--accent-light); color: var(--accent); }
+    .m3-icon { background: var(--sky-light); color: var(--sky); }
+
+    .module-card h2 {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 800;
+    }
+
+    .module-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .module-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--surface-soft);
+      padding: 6px 10px;
+      border-radius: 10px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.12s, opacity 0.15s, background 0.15s;
+      font-size: 0.95rem;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-accent:hover {
+      background: #c2410c;
+    }
+
+    .btn-sky {
+      background: var(--sky);
+      color: #fff;
+    }
+
+    .btn-sky:hover {
+      background: #0369a1;
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-soft);
+      border-color: #b4c8bd;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      border-radius: 10px;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* Module Header & Sub-tabs */
+    .module-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .module-header h2 {
+      margin: 0;
+      font-size: 1.4rem;
+      font-weight: 900;
+    }
+
+    .subtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .subtab {
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .subtab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.22);
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .card-desc {
+      margin: 0 0 14px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .subpanel {
+      display: none;
+    }
+
+    .subpanel.active {
+      display: block;
+    }
+
+    /* Quiz Options */
+    .q-box {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .q-label {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .q-sentence {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin: 4px 0;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      line-height: 1.45;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: #14532d;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: #7f1d1d;
+    }
+
+    .feedback {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback.ok {
+      background: var(--success-bg);
+      border: 1.5px solid #86efac;
+      color: #14532d;
+    }
+
+    .feedback.err {
+      background: var(--danger-bg);
+      border: 1.5px solid #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .feedback.info {
+      background: var(--sky-light);
+      border: 1.5px solid #7dd3fc;
+      color: #0c4a6e;
+    }
+
+    /* Word Rearrange */
+    .answer-zone {
+      min-height: 58px;
+      padding: 10px;
+      border-radius: 14px;
+      border: 2px dashed #93b5a6;
+      background: #f6fbf8;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .word-chip {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid #0f766e;
+      background: #fff;
+      color: #0f766e;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.12s;
+    }
+
+    .word-chip.selected {
+      background: #0f766e;
+      color: #fff;
+    }
+
+    .word-chip:hover {
+      transform: translateY(-1px);
+    }
+
+    /* Timeline Sort */
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .timeline-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      cursor: grab;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .timeline-item.dragging {
+      opacity: 0.55;
+      border-color: var(--primary);
+    }
+
+    .timeline-item.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .timeline-item.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .t-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .t-text {
+      flex: 1;
+      font-weight: 700;
+    }
+
+    .t-controls {
+      display: flex;
+      gap: 6px;
+    }
+
+    /* Classification */
+    .classify-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      border: 1.5px dashed var(--border);
+      min-height: 62px;
+      margin-bottom: 14px;
+    }
+
+    .classify-card {
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--primary);
+      background: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.14s;
+    }
+
+    .classify-card.picked {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      transform: scale(1.04);
+    }
+
+    .classify-card.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: #14532d;
+    }
+
+    .classify-card.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: #7f1d1d;
+    }
+
+    .zones-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .zones-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .drop-zone {
+      min-height: 120px;
+      border-radius: 16px;
+      padding: 14px;
+      border: 2px dashed #94a3b8;
+      background: #fafcfb;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .drop-zone.home-zone { border-color: #ea580c; background: #fff9f5; }
+    .drop-zone.city-zone { border-color: #0284c7; background: #f2f9fe; }
+    .drop-zone.over { box-shadow: inset 0 0 0 3px rgba(15, 118, 110, 0.25); }
+
+    .zone-title {
+      font-weight: 900;
+      font-size: 1rem;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .zone-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Chat Simulator */
+    .chat-box {
+      background: #dce8e0;
+      border-radius: 18px;
+      padding: 14px;
+      border: 1.5px solid #c3d6ca;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .chat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(15, 41, 38, 0.12);
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .chat-log {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+      max-height: 290px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .bubble {
+      max-width: 86%;
+      padding: 10px 14px;
+      border-radius: 16px;
+      font-size: 0.95rem;
+      line-height: 1.48;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    .bubble.elder {
+      align-self: flex-start;
+      background: #ffffff;
+      border-top-left-radius: 4px;
+    }
+
+    .bubble.player {
+      align-self: flex-end;
+      background: #8ee88a;
+      color: #132a18;
+      border-top-right-radius: 4px;
+    }
+
+    .bubble-name {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .temp-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .temp-bar {
+      width: 110px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .temp-fill {
+      height: 100%;
+      width: 50%;
+      background: linear-gradient(90deg, #f59e0b, #ea580c);
+      transition: width 0.35s ease;
+    }
+
+    /* Vocab Audio Table */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .vocab-card {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .vocab-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .vocab-word {
+      font-size: 1.12rem;
+      font-weight: 900;
+    }
+
+    .vocab-zhuyin {
+      font-size: 0.8rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .vocab-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .vocab-checks label {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    /* Video Task Cards */
+    .video-card {
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      background: #fbfdfc;
+      margin-bottom: 14px;
+    }
+
+    .video-title {
+      font-weight: 900;
+      font-size: 1.04rem;
+      color: var(--sky);
+      margin-bottom: 6px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin: 10px 0 4px;
+      color: var(--text);
+    }
+
+    .textarea, .input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-size: 0.92rem;
+      resize: vertical;
+    }
+
+    .summary-box {
+      white-space: pre-wrap;
+      background: #f0f7f4;
+      border: 1.5px solid #9ec5b7;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 0.9rem;
+      margin-top: 12px;
+      display: none;
+    }
+
+    .summary-box.show {
+      display: block;
+    }
+
+    /* Badges Footer */
+    .badge-bar {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .badges-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge-item {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--muted);
+    }
+
+    .badge-item.earned {
+      background: var(--warn-bg);
+      border-color: #f59e0b;
+      color: #92400e;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #16242b;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+      z-index: 99;
+      display: none;
+    }
+
+    .toast.show {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .flex-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Sticky Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand" type="button" onclick="showView('home')">
+        <div class="brand-icon">🏙️</div>
+        <div>
+          <div class="brand-title">智慧新生活：全方位挑戰館</div>
+          <div class="brand-sub">《來學華語》第六冊第二課</div>
+        </div>
+      </button>
+
+      <div class="top-stats">
+        <button class="pill btn" type="button" onclick="showView('home')">🏠 首頁</button>
+        <div class="pill score">⭐ 總分 <span id="totalScore">0</span></div>
+        <button class="pill btn" id="muteBtn" type="button" onclick="toggleMute()">🔊 音效開</button>
+      </div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-text" id="progressText">已完成 0 / 7 關</div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== 首頁選單 ==================== -->
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <div class="hero-tag">📘 離線單檔互動平台 · 支援桌機投影與手機掃碼</div>
+        <h1>智慧新生活：全方位挑戰館</h1>
+        <p>從句型搶修、情境排序與長輩對話，到離線語音聽辨與觀影任務。完成七個子關卡，收集三大模組徽章！</p>
+      </div>
+
+      <div class="module-grid">
+        <!-- Module 1 -->
+        <div class="module-card">
+          <div class="module-icon m1-icon">✍️</div>
+          <h2>模組一：句型與語法類</h2>
+          <p>挑戰「指的是、換句話說、難以」的語病搶修、打亂詞組句子重組，以及「是否、即時、熟悉」情境填空。</p>
+          <div class="module-meta">
+            <span>2 個子關卡</span>
+            <span id="m1Status">0 / 2 完成</span>
+          </div>
+          <button class="btn btn-primary btn-block" type="button" onclick="showView('mod1')">進入模組一 →</button>
+        </div>
+
+        <!-- Module 2 -->
+        <div class="module-card">
+          <div class="module-icon m2-icon">🧭</div>
+          <h2>模組二：閱讀理解與情境應用類</h2>
+          <p>完成「一日智慧時間軸」排序、「居家 vs. 城市」分類館，以及扮演科技達人的「長輩求救模擬器」。</p>
+          <div class="module-meta">
+            <span>3 個子關卡</span>
+            <span id="m2Status">0 / 3 完成</span>
+          </div>
+          <button class="btn btn-accent btn-block" type="button" onclick="showView('mod2')">進入模組二 →</button>
+        </div>
+
+        <!-- Module 3 -->
+        <div class="module-card">
+          <div class="module-icon m3-icon">🎧</div>
+          <h2>模組三：聽說與延伸任務類</h2>
+          <p>使用離線語音進行聽音辨詞與跟讀自評，並完成課本任務二的三支影片選擇題與心得摘要卡。</p>
+          <div class="module-meta">
+            <span>2 個子關卡</span>
+            <span id="m3Status">0 / 2 完成</span>
+          </div>
+          <button class="btn btn-sky btn-block" type="button" onclick="showView('mod3')">進入模組三 →</button>
+        </div>
+      </div>
+
+      <div class="badge-bar">
+        <div>
+          <strong>🏅 模組完成度徽章</strong>
+          <div class="brand-sub">完成該模組內所有子關卡即可點亮徽章</div>
+        </div>
+        <div class="badges-list">
+          <span class="badge-item" id="badgeM1">🔒 句型特派員</span>
+          <span class="badge-item" id="badgeM2">🔒 智慧生活規劃師</span>
+          <span class="badge-item" id="badgeM3">🔒 聽說延伸達人</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 模組一：句型與語法類 ==================== -->
+    <section id="view-mod1" class="view">
+      <div class="module-header">
+        <h2>✍️ 模組一：句型與語法類</h2>
+        <button class="btn btn-outline btn-sm" type="button" onclick="showView('home')">← 回首頁</button>
+      </div>
+
+      <div class="subtabs">
+        <button class="subtab active" type="button" onclick="switchSubtab('mod1', 'm1-p1', this)">1. 句型特派員（語病搶修）</button>
+        <button class="subtab" type="button" onclick="switchSubtab('mod1', 'm1-p2', this)">2. 重組句子／填空卡</button>
+      </div>
+
+      <!-- Sub 1.1: Error Fix -->
+      <div id="m1-p1" class="subpanel active">
+        <div class="card">
+          <h3>句型特派員：語病判斷＋搶修（共 5 題）</h3>
+          <p class="card-desc">檢查「指的是」「換句話說」「難以」的用法是否自然，選出最正確的判斷與修改方向。每題答對 +10 分。</p>
+          <div id="errorQuizContainer"></div>
+          <div class="flex-row mt-3">
+            <button class="btn btn-outline btn-sm" type="button" onclick="resetErrorQuiz()">↺ 重新作答</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub 1.2: Rearrange + Fill-in -->
+      <div id="m1-p2" class="subpanel">
+        <div class="card">
+          <h3>A. 句子重組（共 3 題）</h3>
+          <p class="card-desc">依序點擊詞組按鈕排入作答區；再點一次已排入的詞組可取消重排。每題答對 +10 分。</p>
+          <div id="rearrangeContainer"></div>
+        </div>
+
+        <div class="card">
+          <h3>B. 詞彙填空卡：是否／即時／熟悉（共 3 題）</h3>
+          <p class="card-desc">根據情境選出最適合的詞彙，答對會顯示完整例句。每題答對 +10 分。</p>
+          <div id="fillContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 模組二：閱讀理解與情境應用類 ==================== -->
+    <section id="view-mod2" class="view">
+      <div class="module-header">
+        <h2>🧭 模組二：閱讀理解與情境應用類</h2>
+        <button class="btn btn-outline btn-sm" type="button" onclick="showView('home')">← 回首頁</button>
+      </div>
+
+      <div class="subtabs">
+        <button class="subtab active" type="button" onclick="switchSubtab('mod2', 'm2-p1', this)">1. 一日智慧時間軸</button>
+        <button class="subtab" type="button" onclick="switchSubtab('mod2', 'm2-p2', this)">2. 居家 vs. 城市分類館</button>
+        <button class="subtab" type="button" onclick="switchSubtab('mod2', 'm2-p3', this)">3. 長輩求救模擬器</button>
+      </div>
+
+      <!-- Sub 2.1: Timeline -->
+      <div id="m2-p1" class="subpanel active">
+        <div class="card">
+          <h3>一日智慧時間軸（拖曳排序／上下移動）</h3>
+          <p class="card-desc">請依課文作者「從早到晚」的生活順序，拖曳卡片或點擊 ▲ ▼ 排序 6 個事件，再按下「檢查順序」。</p>
+          <div id="timelineList" class="timeline-list"></div>
+          <div class="flex-row">
+            <button class="btn btn-primary" type="button" onclick="checkTimeline()">✅ 檢查順序</button>
+            <button class="btn btn-outline" type="button" onclick="shuffleTimeline()">🔀 重新打亂</button>
+          </div>
+          <div id="timelineFeedback" class="feedback"></div>
+        </div>
+      </div>
+
+      <!-- Sub 2.2: Classification -->
+      <div id="m2-p2" class="subpanel">
+        <div class="card">
+          <h3>居家 vs. 城市分類館</h3>
+          <p class="card-desc">手機請<strong>先點一張卡片</strong>，再點下方【居家智慧】或【城市智慧】放入；桌機也支援直接拖曳。</p>
+          <div id="classifyPool" class="classify-pool"></div>
+
+          <div class="zones-grid">
+            <div class="drop-zone home-zone" id="zone-home" onclick="placeSelected('home')" ondragover="allowDrop(event)" ondrop="dropCard(event, 'home')">
+              <div class="zone-title">🏠 居家智慧</div>
+              <div class="zone-items" id="items-home"></div>
+            </div>
+            <div class="drop-zone city-zone" id="zone-city" onclick="placeSelected('city')" ondragover="allowDrop(event)" ondrop="dropCard(event, 'city')">
+              <div class="zone-title">🏙️ 城市智慧</div>
+              <div class="zone-items" id="items-city"></div>
+            </div>
+          </div>
+
+          <div class="flex-row">
+            <button class="btn btn-primary" type="button" onclick="checkClassify()">✅ 檢查分類</button>
+            <button class="btn btn-outline" type="button" onclick="resetClassify()">↺ 重新分類</button>
+          </div>
+          <div id="classifyFeedback" class="feedback"></div>
+        </div>
+      </div>
+
+      <!-- Sub 2.3: Elder Help Chat Simulator -->
+      <div id="m2-p3" class="subpanel">
+        <div class="card">
+          <h3>長輩求救模擬器（扮演科技達人）</h3>
+          <p class="card-desc">面對長輩的三個科技難題，選出最貼近「科技與人文結合（有耐心、白話安撫、保留彈性）」的回應。</p>
+
+          <div class="chat-box">
+            <div class="chat-header">
+              <span>💬 家庭群組（科技達人救援中）</span>
+              <div class="temp-bar-wrap">
+                <span>❤️ 人文溫度 <span id="tempVal">50</span></span>
+                <div class="temp-bar"><div class="temp-fill" id="tempFill"></div></div>
+              </div>
+            </div>
+            <div class="chat-log" id="chatLog"></div>
+            <div id="chatChoices" class="options-list"></div>
+            <div id="chatFeedback" class="feedback"></div>
+            <div class="flex-row mt-3">
+              <button class="btn btn-accent btn-sm" id="chatNextBtn" type="button" onclick="nextChatScene()" style="display:none;">下一個情境 →</button>
+              <button class="btn btn-outline btn-sm" type="button" onclick="resetChat()">↺ 重玩模擬器</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 模組三：聽說與延伸任務類 ==================== -->
+    <section id="view-mod3" class="view">
+      <div class="module-header">
+        <h2>🎧 模組三：聽說與延伸任務類</h2>
+        <button class="btn btn-outline btn-sm" type="button" onclick="showView('home')">← 回首頁</button>
+      </div>
+
+      <div class="subtabs">
+        <button class="subtab active" type="button" onclick="switchSubtab('mod3', 'm3-p1', this)">1. 聽音辨詞／跟讀自評</button>
+        <button class="subtab" type="button" onclick="switchSubtab('mod3', 'm3-p2', this)">2. 觀影任務互動卡</button>
+      </div>
+
+      <!-- Sub 3.1: Listening & Self-check -->
+      <div id="m3-p1" class="subpanel active">
+        <div class="card">
+          <h3>A. 聽音辨詞小測驗（離線語音朗讀）</h3>
+          <p class="card-desc">點擊「播放語音」，聽完後選出正確的詞彙與注音。若瀏覽器不支援語音朗讀，會自動顯示提示。</p>
+          <div id="speechSupportMsg" class="feedback info" style="margin-top:0; margin-bottom:12px;"></div>
+          <div class="q-box">
+            <div class="flex-row" style="justify-content:space-between;">
+              <span class="q-label" id="listenProgress">第 1 / 4 題</span>
+              <button class="btn btn-sky btn-sm" type="button" onclick="playCurrentListenWord()">🔊 播放語音</button>
+            </div>
+            <div id="listenOptions" class="options-list"></div>
+            <div id="listenFeedback" class="feedback"></div>
+            <div class="flex-row mt-2">
+              <button class="btn btn-outline btn-sm" type="button" id="listenNextBtn" onclick="nextListenQ()" style="display:none;">下一題 →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>B. 跟讀自評勾選表（自動本機暫存）</h3>
+          <p class="card-desc">點「🔊 唸給我聽」練習發音，再勾選自我複習狀態。</p>
+          <div id="vocabSelfCheck" class="vocab-grid"></div>
+        </div>
+      </div>
+
+      <!-- Sub 3.2: Video Task Cards -->
+      <div id="m3-p2" class="subpanel">
+        <div class="card">
+          <h3>觀影任務互動卡（結合課本「任務二」）</h3>
+          <p class="card-desc">完成三支影片主題的快速選擇題，並寫下你的觀影心得，最後可一鍵整理成方便截圖或交作業的文字摘要卡。</p>
+
+          <div id="videoCardsContainer"></div>
+
+          <div class="flex-row mt-3">
+            <button class="btn btn-sky" type="button" onclick="generateVideoSummary()">📝 儲存／匯出心得摘要</button>
+            <button class="btn btn-outline" type="button" onclick="copySummary()" id="copySummaryBtn" style="display:none;">📋 複製摘要文字</button>
+          </div>
+          <div id="summaryBox" class="summary-box"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================================
+    // Global State & Sound (Web Audio API)
+    // =========================================================================
+    const state = {
+      score: 0,
+      muted: false,
+      completed: {
+        m1s1: false,
+        m1s2: false,
+        m2s1: false,
+        m2s2: false,
+        m2s3: false,
+        m3s1: false,
+        m3s2: false
+      },
+      awardedKeys: new Set()
+    };
+
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      return audioCtx;
+    }
+
+    function playTone(type) {
+      if (state.muted) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        const now = ctx.currentTime;
+
+        if (type === "ok") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        } else if (type === "err") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(280, now);
+          osc.frequency.linearRampToValueAtTime(200, now + 0.18);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } else {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(440, now);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.start(now);
+          osc.stop(now + 0.09);
+        }
+      } catch (e) {}
+    }
+
+    function toggleMute() {
+      state.muted = !state.muted;
+      document.getElementById("muteBtn").textContent = state.muted ? "🔇 靜音中" : "🔊 音效開";
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function addScore(key, pts) {
+      if (state.awardedKeys.has(key)) return;
+      state.awardedKeys.add(key);
+      state.score += pts;
+      document.getElementById("totalScore").textContent = state.score;
+      showToast(`🎉 答對了！+${pts} 分`);
+    }
+
+    function markComplete(subKey) {
+      state.completed[subKey] = true;
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const c = state.completed;
+      const done = Object.values(c).filter(Boolean).length;
+      document.getElementById("progressFill").style.width = `${Math.round((done / 7) * 100)}%`;
+      document.getElementById("progressText").textContent = `已完成 ${done} / 7 關`;
+
+      const m1 = (c.m1s1 ? 1 : 0) + (c.m1s2 ? 1 : 0);
+      const m2 = (c.m2s1 ? 1 : 0) + (c.m2s2 ? 1 : 0) + (c.m2s3 ? 1 : 0);
+      const m3 = (c.m3s1 ? 1 : 0) + (c.m3s2 ? 1 : 0);
+
+      document.getElementById("m1Status").textContent = `${m1} / 2 完成`;
+      document.getElementById("m2Status").textContent = `${m2} / 3 完成`;
+      document.getElementById("m3Status").textContent = `${m3} / 2 完成`;
+
+      const b1 = document.getElementById("badgeM1");
+      const b2 = document.getElementById("badgeM2");
+      const b3 = document.getElementById("badgeM3");
+
+      if (m1 === 2) { b1.classList.add("earned"); b1.textContent = "🏅 句型特派員"; }
+      if (m2 === 3) { b2.classList.add("earned"); b2.textContent = "🏅 智慧生活規劃師"; }
+      if (m3 === 2) { b3.classList.add("earned"); b3.textContent = "🏅 聽說延伸達人"; }
+    }
+
+    // Navigation
+    function showView(id) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-" + id).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function switchSubtab(modId, panelId, btn) {
+      const section = document.getElementById("view-" + modId);
+      section.querySelectorAll(".subtab").forEach(b => b.classList.remove("active"));
+      section.querySelectorAll(".subpanel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(panelId).classList.add("active");
+      playTone("click");
+    }
+
+    // =========================================================================
+    // Module 1.1: Error Correction Quiz
+    // =========================================================================
+    const errorQuestions = [
+      {
+        sentence: "今天下大雨，換句話說，我不想出門。",
+        pattern: "換句話說",
+        options: [
+          "不自然：這是因果關係而非等價說明，應改成「所以／因此」",
+          "非常自然：前後意思完全相同",
+          "不自然：應改成「指的是」"
+        ],
+        answer: 0,
+        explain: "「換句話說」前後語意必須等價，不能用來表示因果關係；這句改成「今天下大雨，所以我不想出門」才自然。"
+      },
+      {
+        sentence: "「智慧新生活」指的是用科技把不同的設備連在一起，讓生活更方便。",
+        pattern: "指的是",
+        options: [
+          "非常自然：用來解釋名詞的定義",
+          "不自然：應該改成「難以」",
+          "不自然：不能用於專有名詞"
+        ],
+        answer: 0,
+        explain: "「A 指的是 B」最適合用來下定義或解釋某個新概念。"
+      },
+      {
+        sentence: "我的手機指的是很方便，每天都離不開它。",
+        pattern: "指的是",
+        options: [
+          "不自然：這裡不是在解釋定義，應去掉「指的是」或改成「其實／真的」",
+          "非常自然：表示原因",
+          "不自然：應改成「換句話說」"
+        ],
+        answer: 0,
+        explain: "「指的是」後面要接定義或具體說明，不能直接接單純形容詞「很方便」。"
+      },
+      {
+        sentence: "這間餐廳的點餐機介面太複雜了，讓人難以適應。",
+        pattern: "難以",
+        options: [
+          "非常自然：「難以」搭配雙音節動詞，語氣較正式",
+          "不自然：「難以」後面只能接名詞",
+          "不自然：「難以」只能用在過去式"
+        ],
+        answer: 0,
+        explain: "「難以＋雙音節動詞」（如：難以適應、難以理解、難以忘記）是很道地的書面表達。"
+      },
+      {
+        sentence: "他剛學會用手機掃碼點餐，這個新菜色看起來難以吃。",
+        pattern: "難以",
+        options: [
+          "不自然：「難以」很少接單音節動詞，應改成「很難吃／不好吃」",
+          "非常自然：跟「難吃」意思完全相同",
+          "不自然：應該改成「換句話說」"
+        ],
+        answer: 0,
+        explain: "「難以」通常接雙音節動詞，日常口語形容味道直接說「很難吃」或「不好吃」。"
+      }
+    ];
+
+    let errorDoneCount = 0;
+
+    function renderErrorQuiz() {
+      const box = document.getElementById("errorQuizContainer");
+      box.innerHTML = "";
+      errorDoneCount = 0;
+
+      errorQuestions.forEach((q, qi) => {
+        const div = document.createElement("div");
+        div.className = "q-box";
+        div.innerHTML = `
+          <span class="q-label">第 ${qi + 1} 題 · ${q.pattern}</span>
+          <div class="q-sentence">「${q.sentence}」</div>
+          <div class="options-list" id="err-opts-${qi}"></div>
+          <div class="feedback" id="err-fb-${qi}"></div>
+        `;
+        box.appendChild(div);
+
+        const optsWrap = div.querySelector(`#err-opts-${qi}`);
+        q.options.forEach((opt, oi) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.textContent = opt;
+          btn.onclick = () => checkErrorQ(qi, oi, btn);
+          optsWrap.appendChild(btn);
+        });
+      });
+    }
+
+    function checkErrorQ(qi, oi, btn) {
+      const q = errorQuestions[qi];
+      const opts = document.querySelectorAll(`#err-opts-${qi} .option-btn`);
+      const fb = document.getElementById(`err-fb-${qi}`);
+      if (btn.disabled) return;
+
+      if (oi === q.answer) {
+        btn.classList.add("correct");
+        opts.forEach(b => b.disabled = true);
+        fb.className = "feedback show ok";
+        fb.textContent = `✅ 答對了！${q.explain}`;
+        playTone("ok");
+        addScore(`err-${qi}`, 10);
+        errorDoneCount++;
+        if (errorDoneCount >= errorQuestions.length) markComplete("m1s1");
+      } else {
+        btn.classList.add("wrong");
+        btn.disabled = true;
+        fb.className = "feedback show err";
+        fb.textContent = `❌ 再想想看喔！提示：檢查「${q.pattern}」的邏輯或搭配。`;
+        playTone("err");
+      }
+    }
+
+    function resetErrorQuiz() {
+      renderErrorQuiz();
+      playTone("click");
+    }
+
+    // =========================================================================
+    // Module 1.2: Sentence Rearrange + Vocab Fill-in
+    // =========================================================================
+    const rearrangeItems = [
+      {
+        hint: "提示：長輩對於全數位化生活的感受",
+        words: ["長輩", "短期內", "難以", "適應", "完全", "數位化的", "生活"],
+        answer: "長輩短期內難以適應完全數位化的生活"
+      },
+      {
+        hint: "提示：用來解釋「遠距看診」的定義",
+        words: ["「遠距看診」", "指的是", "透過視訊", "和醫生", "談話看病"],
+        answer: "「遠距看診」指的是透過視訊和醫生談話看病"
+      },
+      {
+        hint: "提示：用另一個角度說明科技的好處",
+        words: ["智慧科技", "換句話說", "能提高", "生活的", "品質和效率"],
+        answer: "換句話說智慧科技能提高生活的品質和效率"
+      }
+    ];
+
+    const fillItems = [
+      {
+        sentence: "出門前，我只要在手機上按一下，就能確認所有電器（　）已經關好了。",
+        options: ["是否", "即時", "熟悉"],
+        answer: 0,
+        full: "出門前，我只要在手機上按一下，就能確認所有電器是否已經關好了。"
+      },
+      {
+        sentence: "我常利用公車的（　）資訊來查看下一班車什麼時候進站。",
+        options: ["是否", "即時", "熟悉"],
+        answer: 1,
+        full: "我常利用公車的即時資訊來查看下一班車什麼時候進站。"
+      },
+      {
+        sentence: "有些長輩因為不（　）手機操作，所以覺得掃碼點餐非常麻煩。",
+        options: ["是否", "即時", "熟悉"],
+        answer: 2,
+        full: "有些長輩因為不熟悉手機操作，所以覺得掃碼點餐非常麻煩。"
+      }
+    ];
+
+    const rearrangeSolved = new Set();
+    const fillSolved = new Set();
+    const rearrangeSelected = {};
+
+    function checkM1S2Done() {
+      if (rearrangeSolved.size === rearrangeItems.length && fillSolved.size === fillItems.length) {
+        markComplete("m1s2");
+      }
+    }
+
+    function renderRearrange() {
+      const box = document.getElementById("rearrangeContainer");
+      box.innerHTML = "";
+      rearrangeItems.forEach((item, idx) => {
+        rearrangeSelected[idx] = [];
+        const shuffled = [...item.words].sort(() => Math.random() - 0.5);
+        const div = document.createElement("div");
+        div.className = "q-box";
+        div.innerHTML = `
+          <span class="q-label">重組 ${idx + 1}</span>
+          <div class="brand-sub" style="margin-bottom:6px;">${item.hint}</div>
+          <div class="answer-zone" id="ans-zone-${idx}"><span style="color:#7e938a;font-size:0.88rem;">點選下方詞組排入這裡…</span></div>
+          <div class="word-bank" id="word-bank-${idx}"></div>
+          <div class="flex-row">
+            <button class="btn btn-primary btn-sm" type="button" onclick="checkRearrange(${idx})">檢查答案</button>
+            <button class="btn btn-outline btn-sm" type="button" onclick="clearRearrange(${idx})">清空重排</button>
+          </div>
+          <div class="feedback" id="re-fb-${idx}"></div>
+        `;
+        box.appendChild(div);
+
+        const bank = div.querySelector(`#word-bank-${idx}`);
+        shuffled.forEach((w, wi) => {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "word-chip";
+          chip.textContent = w;
+          chip.dataset.wid = wi;
+          chip.onclick = () => toggleWordChip(idx, w, chip);
+          bank.appendChild(chip);
+        });
+      });
+    }
+
+    function toggleWordChip(idx, word, chip) {
+      playTone("click");
+      const arr = rearrangeSelected[idx];
+      const wid = chip.dataset.wid;
+      const existingPos = arr.findIndex(x => x.wid === wid);
+      if (existingPos >= 0) {
+        arr.splice(existingPos, 1);
+        chip.classList.remove("selected");
+      } else {
+        arr.push({ wid, word });
+        chip.classList.add("selected");
+      }
+      renderAnswerZone(idx);
+    }
+
+    function renderAnswerZone(idx) {
+      const zone = document.getElementById(`ans-zone-${idx}`);
+      const arr = rearrangeSelected[idx];
+      if (!arr.length) {
+        zone.innerHTML = `<span style="color:#7e938a;font-size:0.88rem;">點選下方詞組排入這裡…</span>`;
+        return;
+      }
+      zone.innerHTML = "";
+      arr.forEach(item => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "word-chip selected";
+        chip.textContent = item.word;
+        chip.onclick = () => {
+          const orig = document.querySelector(`#word-bank-${idx} [data-wid="${item.wid}"]`);
+          if (orig) toggleWordChip(idx, item.word, orig);
+        };
+        zone.appendChild(chip);
+      });
+    }
+
+    function clearRearrange(idx) {
+      rearrangeSelected[idx] = [];
+      document.querySelectorAll(`#word-bank-${idx} .word-chip`).forEach(c => c.classList.remove("selected"));
+      renderAnswerZone(idx);
+      document.getElementById(`re-fb-${idx}`).className = "feedback";
+    }
+
+    function checkRearrange(idx) {
+      const userStr = rearrangeSelected[idx].map(x => x.word).join("");
+      const ans = rearrangeItems[idx].answer;
+      const fb = document.getElementById(`re-fb-${idx}`);
+      if (userStr === ans || (idx === 2 && userStr === "智慧科技能提高生活的品質和效率換句話說")) {
+        fb.className = "feedback show ok";
+        fb.textContent = `✅ 完全正確！「${ans}。」`;
+        playTone("ok");
+        addScore(`re-${idx}`, 10);
+        rearrangeSolved.add(idx);
+        checkM1S2Done();
+      } else {
+        fb.className = "feedback show err";
+        fb.textContent = `❌ 順序還不太對喔！目前的句子是：「${userStr || "（空白）"}」`;
+        playTone("err");
+      }
+    }
+
+    function renderFillQuiz() {
+      const box = document.getElementById("fillContainer");
+      box.innerHTML = "";
+      fillItems.forEach((item, idx) => {
+        const div = document.createElement("div");
+        div.className = "q-box";
+        div.innerHTML = `
+          <span class="q-label">填空 ${idx + 1}</span>
+          <div class="q-sentence">${item.sentence}</div>
+          <div class="flex-row mt-2" id="fill-opts-${idx}"></div>
+          <div class="feedback" id="fill-fb-${idx}"></div>
+        `;
+        box.appendChild(div);
+        const wrap = div.querySelector(`#fill-opts-${idx}`);
+        item.options.forEach((opt, oi) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn btn-outline btn-sm";
+          btn.textContent = opt;
+          btn.onclick = () => checkFill(idx, oi, btn);
+          wrap.appendChild(btn);
+        });
+      });
+    }
+
+    function checkFill(idx, oi, btn) {
+      const item = fillItems[idx];
+      const fb = document.getElementById(`fill-fb-${idx}`);
+      if (oi === item.answer) {
+        btn.style.background = "var(--success-bg)";
+        btn.style.borderColor = "var(--success)";
+        btn.style.color = "#14532d";
+        document.querySelectorAll(`#fill-opts-${idx} button`).forEach(b => b.disabled = true);
+        fb.className = "feedback show ok";
+        fb.textContent = `✅ 答對了！完整例句：${item.full}`;
+        playTone("ok");
+        addScore(`fill-${idx}`, 10);
+        fillSolved.add(idx);
+        checkM1S2Done();
+      } else {
+        btn.style.background = "var(--danger-bg)";
+        btn.style.borderColor = "var(--danger)";
+        fb.className = "feedback show err";
+        fb.textContent = "❌ 這個詞放進去語意不通順喔，再試一個！";
+        playTone("err");
+      }
+    }
+
+    // =========================================================================
+    // Module 2.1: Daily Smart Timeline
+    // =========================================================================
+    const correctTimelineOrder = [
+      "起床關掉手機鬧鐘",
+      "智慧窗簾自動打開，咖啡機開始煮咖啡",
+      "出門前確認家裡電器是否關好",
+      "查看公車即時資訊／開啟汽車導航",
+      "回家前先用手機遠端打開冷氣",
+      "用手機或指紋直接進社區大樓門"
+    ];
+
+    let currentTimeline = [];
+    let dragSrcIndex = null;
+
+    function shuffleTimeline() {
+      currentTimeline = [...correctTimelineOrder].sort(() => Math.random() - 0.5);
+      if (currentTimeline.every((v, i) => v === correctTimelineOrder[i])) {
+        currentTimeline.reverse();
+      }
+      renderTimeline();
+      document.getElementById("timelineFeedback").className = "feedback";
+    }
+
+    function renderTimeline(results = null) {
+      const list = document.getElementById("timelineList");
+      list.innerHTML = "";
+      currentTimeline.forEach((text, i) => {
+        const div = document.createElement("div");
+        div.className = "timeline-item";
+        if (results) div.classList.add(results[i] ? "correct" : "wrong");
+        div.draggable = true;
+        div.ondragstart = () => { dragSrcIndex = i; div.classList.add("dragging"); };
+        div.ondragend = () => div.classList.remove("dragging");
+        div.ondragover = e => e.preventDefault();
+        div.ondrop = e => {
+          e.preventDefault();
+          if (dragSrcIndex === null || dragSrcIndex === i) return;
+          const [moved] = currentTimeline.splice(dragSrcIndex, 1);
+          currentTimeline.splice(i, 0, moved);
+          dragSrcIndex = null;
+          renderTimeline();
+          playTone("click");
+        };
+
+        div.innerHTML = `
+          <div class="t-num">${i + 1}</div>
+          <div class="t-text">${text}</div>
+          <div class="t-controls">
+            <button class="btn btn-outline btn-sm" type="button" onclick="moveTimeline(${i}, -1)" ${i === 0 ? "disabled" : ""}>▲</button>
+            <button class="btn btn-outline btn-sm" type="button" onclick="moveTimeline(${i}, 1)" ${i === currentTimeline.length - 1 ? "disabled" : ""}>▼</button>
+          </div>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    function moveTimeline(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= currentTimeline.length) return;
+      const temp = currentTimeline[idx];
+      currentTimeline[idx] = currentTimeline[target];
+      currentTimeline[target] = temp;
+      renderTimeline();
+      playTone("click");
+    }
+
+    function checkTimeline() {
+      const results = currentTimeline.map((t, i) => t === correctTimelineOrder[i]);
+      const rightCount = results.filter(Boolean).length;
+      renderTimeline(results);
+      const fb = document.getElementById("timelineFeedback");
+      if (rightCount === correctTimelineOrder.length) {
+        fb.className = "feedback show ok";
+        fb.textContent = "🎉 全部排對了！這就是課文作者完整的一日智慧生活時間軸！";
+        playTone("ok");
+        addScore("timeline", 20);
+        markComplete("m2s1");
+      } else {
+        fb.className = "feedback show err";
+        fb.textContent = `目前答對 ${rightCount} / 6 項，請調整紅色底色的卡片位置再試一次！`;
+        playTone("err");
+      }
+    }
+
+    // =========================================================================
+    // Module 2.2: Home vs City Classification
+    // =========================================================================
+    const classifyData = [
+      { id: "c1", label: "🔐 智慧門鎖", zone: "home" },
+      { id: "c2", label: "🤖 掃地機器人", zone: "home" },
+      { id: "c3", label: "🪟 智慧窗簾／冷氣遠端開關", zone: "home" },
+      { id: "c4", label: "🚌 公車即時資訊", zone: "city" },
+      { id: "c5", label: "🗺️ 汽車導航系統", zone: "city" },
+      { id: "c6", label: "🩺 遠距看診", zone: "city" }
+    ];
+
+    let pickedCardId = null;
+    let classifyState = {};
+
+    function resetClassify() {
+      classifyState = {};
+      classifyData.forEach(d => classifyState[d.id] = "pool");
+      pickedCardId = null;
+      renderClassify();
+      document.getElementById("classifyFeedback").className = "feedback";
+    }
+
+    function renderClassify(checked = false) {
+      const pool = document.getElementById("classifyPool");
+      const home = document.getElementById("items-home");
+      const city = document.getElementById("items-city");
+      pool.innerHTML = "";
+      home.innerHTML = "";
+      city.innerHTML = "";
+
+      classifyData.forEach(item => {
+        const el = document.createElement("div");
+        el.className = "classify-card";
+        if (pickedCardId === item.id) el.classList.add("picked");
+        if (checked && classifyState[item.id] !== "pool") {
+          el.classList.add(classifyState[item.id] === item.zone ? "correct" : "wrong");
+        }
+        el.textContent = item.label;
+        el.draggable = true;
+        el.ondragstart = e => e.dataTransfer.setData("text/plain", item.id);
+        el.onclick = e => {
+          e.stopPropagation();
+          if (classifyState[item.id] !== "pool" && !checked) {
+            classifyState[item.id] = "pool";
+            pickedCardId = null;
+          } else {
+            pickedCardId = (pickedCardId === item.id) ? null : item.id;
+          }
+          playTone("click");
+          renderClassify();
+        };
+
+        if (classifyState[item.id] === "home") home.appendChild(el);
+        else if (classifyState[item.id] === "city") city.appendChild(el);
+        else pool.appendChild(el);
+      });
+    }
+
+    function allowDrop(e) {
+      e.preventDefault();
+      e.currentTarget.classList.add("over");
+    }
+
+    function dropCard(e, zone) {
+      e.preventDefault();
+      e.currentTarget.classList.remove("over");
+      const id = e.dataTransfer.getData("text/plain");
+      if (id && classifyState[id] !== undefined) {
+        classifyState[id] = zone;
+        pickedCardId = null;
+        playTone("click");
+        renderClassify();
+      }
+    }
+
+    function placeSelected(zone) {
+      if (!pickedCardId) return;
+      classifyState[pickedCardId] = zone;
+      pickedCardId = null;
+      playTone("click");
+      renderClassify();
+    }
+
+    function checkClassify() {
+      const placed = classifyData.filter(d => classifyState[d.id] !== "pool").length;
+      const fb = document.getElementById("classifyFeedback");
+      if (placed < classifyData.length) {
+        fb.className = "feedback show info";
+        fb.textContent = "還有卡片還沒分類喔！請把所有卡片都放進【居家智慧】或【城市智慧】。";
+        return;
+      }
+      const correctCount = classifyData.filter(d => classifyState[d.id] === d.zone).length;
+      const pct = Math.round((correctCount / classifyData.length) * 100);
+      renderClassify(true);
+      if (correctCount === classifyData.length) {
+        fb.className = "feedback show ok";
+        fb.textContent = `🎉 正確率 ${pct}%！全部分類正確！居家智慧管理家務與安全，城市智慧讓交通與醫療更有效率。`;
+        playTone("ok");
+        addScore("classify", 20);
+        markComplete("m2s2");
+      } else {
+        fb.className = "feedback show err";
+        fb.textContent = `正確率 ${pct}%（${correctCount} / 6）。點一下紅色卡片就能移回上方重新分類！`;
+        playTone("err");
+      }
+    }
+
+    // =========================================================================
+    // Module 2.3: Elder Help Chat Simulator
+    // =========================================================================
+    const chatScenes = [
+      {
+        elder: "媽媽",
+        msg: "唉呀，這家餐廳都沒有紙本菜單，一定要用手機掃 QR Code 點餐，我覺得非常麻煩！",
+        choices: [
+          { text: "現在都在數位化了，妳自己快點學啦。", delta: -15, reply: "好啦…以後我都不想出門吃飯了。", fb: "語氣過於急躁，容易讓長輩對新科技產生排斥。" },
+          { text: "媽別擔心，這就像拍照一樣對準方塊圖案就好。我先幫您跟店員要大字體紙本，等一下我們慢慢一起看！", delta: 20, reply: "謝謝寶貝！有紙本也有你陪我看，我安心多了。", fb: "最佳示範！白話比喻＋保留彈性，最貼近「科技與人文結合」。" },
+          { text: "掃描 QR Code 就是用鏡頭讀取二維條碼，很簡單的。", delta: 0, reply: "可是我還是不太確定要按哪裡耶…", fb: "說法偏生硬，少了安撫與實際協助。" }
+        ]
+      },
+      {
+        elder: "爸爸",
+        msg: "新聞常說個人資料會外洩，我不敢用這些智慧 App，萬一被騙怎麼辦？",
+        choices: [
+          { text: "爸，有疑慮很正常！我們可以檢查隱私設定，只用官方 App、不點陌生簡訊，有需要隨時問我。", delta: 20, reply: "聽你這樣解釋我就放心了，安全還是最重要的！", fb: "很棒！先肯定長輩的警覺心，再提供清楚的資安保護方法。" },
+          { text: "哪有那麼誇張，大家都在用，不用想太多。", delta: -10, reply: "話不是這樣說，資料外洩很麻煩的。", fb: "忽略長輩的資安擔憂，無法建立信任感。" },
+          { text: "那你乾脆永遠不要用智慧型手機好了。", delta: -15, reply: "你怎麼這樣說話呢？", fb: "消極放棄無助於解決問題。" }
+        ]
+      },
+      {
+        elder: "阿嬤",
+        msg: "這個手機的字太小了，我眼睛花花的，根本看不清楚怎麼掛號…",
+        choices: [
+          { text: "阿嬤，我幫您把手機字體調到最大，換句話說，看起來會像報紙標題一樣清楚！等一下再一起試試看。", delta: 20, reply: "哇，真的變好清楚喔！乖孫謝謝你！", fb: "太暖心了！主動調整設定並善用「換句話說」讓長輩秒懂。" },
+          { text: "字太小就拿放大鏡看吧。", delta: -15, reply: "拿放大鏡很麻煩耶…", fb: "沒有善用手機本身無障礙調整功能。" },
+          { text: "你應該去設定裡面找顯示與文字大小。", delta: 0, reply: "「設定」是哪一個圖案呀？", fb: "步驟不夠具體，長輩還是需要陪伴引導。" }
+        ]
+      }
+    ];
+
+    let chatIdx = 0;
+    let humanityTemp = 50;
+    let chatAnswered = false;
+
+    function updateTempUI() {
+      humanityTemp = Math.max(0, Math.min(100, humanityTemp));
+      document.getElementById("tempVal").textContent = humanityTemp;
+      document.getElementById("tempFill").style.width = `${humanityTemp}%`;
+    }
+
+    function appendChat(who, name, text) {
+      const log = document.getElementById("chatLog");
+      const b = document.createElement("div");
+      b.className = `bubble ${who}`;
+      b.innerHTML = `<div class="bubble-name">${name}</div><div>${text}</div>`;
+      log.appendChild(b);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function renderChatScene() {
+      chatAnswered = false;
+      const sc = chatScenes[chatIdx];
+      document.getElementById("chatNextBtn").style.display = "none";
+      document.getElementById("chatFeedback").className = "feedback";
+      appendChat("elder", sc.elder, sc.msg);
+
+      const choices = document.getElementById("chatChoices");
+      choices.innerHTML = "";
+      sc.choices.forEach(c => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.textContent = c.text;
+        btn.onclick = () => pickChatChoice(c, sc.elder);
+        choices.appendChild(btn);
+      });
+    }
+
+    function pickChatChoice(choice, elderName) {
+      if (chatAnswered) return;
+      chatAnswered = true;
+      document.querySelectorAll("#chatChoices .option-btn").forEach(b => b.disabled = true);
+      appendChat("player", "你（科技達人）", choice.text);
+      humanityTemp += choice.delta;
+      updateTempUI();
+
+      setTimeout(() => {
+        appendChat("elder", elderName, choice.reply);
+        const fb = document.getElementById("chatFeedback");
+        const isBest = choice.delta > 0;
+        fb.className = `feedback show ${isBest ? "ok" : (choice.delta === 0 ? "info" : "err")}`;
+        fb.textContent = `${isBest ? "❤️ 人文溫度 +" : (choice.delta < 0 ? "💔 人文溫度 " : "人文溫度 +")}${choice.delta}｜${choice.fb}`;
+        playTone(isBest ? "ok" : "err");
+
+        const nextBtn = document.getElementById("chatNextBtn");
+        if (chatIdx < chatScenes.length - 1) {
+          nextBtn.style.display = "inline-flex";
+          nextBtn.textContent = "下一個情境 →";
+        } else {
+          markComplete("m2s3");
+          addScore("chat-finish", 20);
+          nextBtn.style.display = "none";
+          showToast("🎉 完成長輩求救模擬器！");
+        }
+      }, 320);
+    }
+
+    function nextChatScene() {
+      chatIdx++;
+      renderChatScene();
+    }
+
+    function resetChat() {
+      chatIdx = 0;
+      humanityTemp = 50;
+      updateTempUI();
+      document.getElementById("chatLog").innerHTML = "";
+      renderChatScene();
+    }
+
+    // =========================================================================
+    // Module 3.1: Listening Quiz (Web Speech API) & Vocab Self-check
+    // =========================================================================
+    const vocabList = [
+      { word: "物聯網", zhuyin: "ㄨˋ ㄌㄧㄢˊ ㄨㄤˇ" },
+      { word: "大數據", zhuyin: "ㄉㄚˋ ㄕㄨˋ ㄐㄩˋ" },
+      { word: "遠距看診", zhuyin: "ㄩㄢˇ ㄐㄩˋ ㄎㄢˋ ㄓㄣˇ" },
+      { word: "個人資料外洩", zhuyin: "ㄍㄜˋ ㄖㄣˊ ㄗ ㄌㄧㄠˋ ㄨㄞˋ ㄒㄧㄝˋ" },
+      { word: "數位化", zhuyin: "ㄕㄨˋ ㄨㄟˋ ㄏㄨㄚˋ" },
+      { word: "難以適應", zhuyin: "ㄋㄢˊ ㄧˇ ㄕˋ ㄧㄥˋ" },
+      { word: "換句話說", zhuyin: "ㄏㄨㄢˋ ㄐㄩˋ ㄏㄨㄚˋ ㄕㄨㄛ" },
+      { word: "智慧型設備", zhuyin: "ㄓˋ ㄏㄨㄟˋ ㄒㄧㄥˊ ㄕㄜˋ ㄅㄟˋ" }
+    ];
+
+    const listenQuestions = [
+      { target: "遠距看診", options: ["遠距看診 (ㄩㄢˇ ㄐㄩˋ ㄎㄢˋ ㄓㄣˇ)", "智慧型設備 (ㄓˋ ㄏㄨㄟˋ ㄒㄧㄥˊ ㄕㄜˋ ㄅㄟˋ)", "數位化 (ㄕㄨˋ ㄨㄟˋ ㄏㄨㄚˋ)"], answer: 0 },
+      { target: "個人資料外洩", options: ["大數據 (ㄉㄚˋ ㄕㄨˋ ㄐㄩˋ)", "個人資料外洩 (ㄍㄜˋ ㄖㄣˊ ㄗ ㄌㄧㄠˋ ㄨㄞˋ ㄒㄧㄝˋ)", "換句話說 (ㄏㄨㄢˋ ㄐㄩˋ ㄏㄨㄚˋ ㄕㄨㄛ)"], answer: 1 },
+      { target: "難以適應", options: ["物聯網 (ㄨˋ ㄌㄧㄢˊ ㄨㄤˇ)", "數位化 (ㄕㄨˋ ㄨㄟˋ ㄏㄨㄚˋ)", "難以適應 (ㄋㄢˊ ㄧˇ ㄕˋ ㄧㄥˋ)"], answer: 2 },
+      { target: "物聯網", options: ["物聯網 (ㄨˋ ㄌㄧㄢˊ ㄨㄤˇ)", "換句話說 (ㄏㄨㄢˋ ㄐㄩˋ ㄏㄨㄚˋ ㄕㄨㄛ)", "遠距看診 (ㄩㄢˇ ㄐㄩˋ ㄎㄢˋ ㄓㄣˇ)"], answer: 0 }
+    ];
+
+    let listenIdx = 0;
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) {
+        const msg = document.getElementById("speechSupportMsg");
+        msg.className = "feedback show info";
+        msg.textContent = "目前瀏覽器不支援內建語音朗讀，請改用 Chrome／Edge／Safari，或由老師現場口唸練習。";
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "zh-TW";
+        utter.rate = 0.88;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function playCurrentListenWord() {
+      speakText(listenQuestions[listenIdx].target);
+    }
+
+    function renderListenQ() {
+      const q = listenQuestions[listenIdx];
+      document.getElementById("listenProgress").textContent = `第 ${listenIdx + 1} / ${listenQuestions.length} 題`;
+      document.getElementById("listenNextBtn").style.display = "none";
+      document.getElementById("listenFeedback").className = "feedback";
+      const wrap = document.getElementById("listenOptions");
+      wrap.innerHTML = "";
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.textContent = opt;
+        btn.onclick = () => {
+          const fb = document.getElementById("listenFeedback");
+          if (oi === q.answer) {
+            btn.classList.add("correct");
+            wrap.querySelectorAll("button").forEach(b => b.disabled = true);
+            fb.className = "feedback show ok";
+            fb.textContent = `✅ 聽得很準！正確詞彙就是「${q.target}」。`;
+            playTone("ok");
+            addScore(`listen-${listenIdx}`, 10);
+            if (listenIdx < listenQuestions.length - 1) {
+              document.getElementById("listenNextBtn").style.display = "inline-flex";
+            } else {
+              markComplete("m3s1");
+              showToast("🎉 完成聽音辨詞小測驗！");
+            }
+          } else {
+            btn.classList.add("wrong");
+            fb.className = "feedback show err";
+            fb.textContent = "❌ 再按一次「播放語音」聽聽看！";
+            playTone("err");
+          }
+        };
+        wrap.appendChild(btn);
+      });
+    }
+
+    function nextListenQ() {
+      listenIdx++;
+      renderListenQ();
+    }
+
+    function renderVocabSelfCheck() {
+      const saved = JSON.parse(localStorage.getItem("smartLifeVocabChecks") || "{}");
+      const box = document.getElementById("vocabSelfCheck");
+      box.innerHTML = "";
+      vocabList.forEach((v, i) => {
+        const card = document.createElement("div");
+        card.className = "vocab-card";
+        const s = saved[i] || { read: false, mean: false, make: false };
+        card.innerHTML = `
+          <div class="vocab-top">
+            <div>
+              <div class="vocab-word">${v.word}</div>
+              <div class="vocab-zhuyin">${v.zhuyin}</div>
+            </div>
+            <button class="btn btn-outline btn-sm" type="button" onclick="speakText('${v.word}')">🔊</button>
+          </div>
+          <div class="vocab-checks">
+            <label><input type="checkbox" ${s.read ? "checked" : ""} onchange="saveCheck(${i}, 'read', this.checked)"> 我會唸</label>
+            <label><input type="checkbox" ${s.mean ? "checked" : ""} onchange="saveCheck(${i}, 'mean', this.checked)"> 我懂意思</label>
+            <label><input type="checkbox" ${s.make ? "checked" : ""} onchange="saveCheck(${i}, 'make', this.checked)"> 我會造句</label>
+          </div>
+        `;
+        box.appendChild(card);
+      });
+    }
+
+    function saveCheck(idx, field, val) {
+      const saved = JSON.parse(localStorage.getItem("smartLifeVocabChecks") || "{}");
+      if (!saved[idx]) saved[idx] = { read: false, mean: false, make: false };
+      saved[idx][field] = val;
+      localStorage.setItem("smartLifeVocabChecks", JSON.stringify(saved));
+    }
+
+    // =========================================================================
+    // Module 3.2: Video Task Cards
+    // =========================================================================
+    const videoTasks = [
+      {
+        title: "影片 (1) 亮燈車就停！智慧型站牌民眾不再追公車",
+        q: "智慧型站牌主要解決了乘客的什麼困擾？",
+        options: ["不必擔心沒帶零錢", "讓司機清楚知道站牌有人等車，不用追公車", "可以免費搭計程車"],
+        answer: 1
+      },
+      {
+        title: "影片 (2) 健保署虛擬健保卡，一「機」在手免帶實體卡",
+        q: "使用虛擬健保卡最大的新便利是什麼？",
+        options: ["看病完全不用付錢", "用手機就能完成看診報到，免帶實體卡", "藥品會自動飛到家裡"],
+        answer: 1
+      },
+      {
+        title: "影片 (3) AI Everywhere：CES 各大廠智慧家居大秀未來生活",
+        q: "未來智慧家居結合 AI 的主要趨勢是什麼？",
+        options: ["不同家電彼此連線、主動配合使用習慣", "全部家電改成手動開關", "家電不再需要電力"],
+        answer: 0
+      }
+    ];
+
+    function renderVideoCards() {
+      const box = document.getElementById("videoCardsContainer");
+      box.innerHTML = "";
+      videoTasks.forEach((v, i) => {
+        const div = document.createElement("div");
+        div.className = "video-card";
+        div.innerHTML = `
+          <div class="video-title">${v.title}</div>
+          <div style="font-weight:700;font-size:0.94rem;margin-bottom:8px;">快速選擇：${v.q}</div>
+          <div class="options-list" id="vid-opts-${i}"></div>
+          <div class="feedback" id="vid-fb-${i}"></div>
+          <label class="field-label" for="vid-prob-${i}">這項產品解決了什麼問題？</label>
+          <input class="input" id="vid-prob-${i}" type="text" placeholder="例：不用怕司機沒看到招手…" />
+          <label class="field-label" for="vid-fav-${i}">我覺得最實用的功能是？</label>
+          <input class="input" id="vid-fav-${i}" type="text" placeholder="例：按下按鈕就會亮燈提醒司機…" />
+        `;
+        box.appendChild(div);
+
+        const optsWrap = div.querySelector(`#vid-opts-${i}`);
+        v.options.forEach((opt, oi) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.textContent = opt;
+          btn.onclick = () => {
+            const fb = document.getElementById(`vid-fb-${i}`);
+            if (oi === v.answer) {
+              btn.classList.add("correct");
+              optsWrap.querySelectorAll("button").forEach(b => b.disabled = true);
+              fb.className = "feedback show ok";
+              fb.textContent = "✅ 答對了！這正是智慧科技的重點應用。";
+              playTone("ok");
+              addScore(`vid-${i}`, 10);
+            } else {
+              btn.classList.add("wrong");
+              fb.className = "feedback show err";
+              fb.textContent = "❌ 再想一下這項產品的特色喔！";
+              playTone("err");
+            }
+          };
+          optsWrap.appendChild(btn);
+        });
+      });
+    }
+
+    function generateVideoSummary() {
+      let text = "【智慧新生活：觀影任務心得摘要】\n";
+      videoTasks.forEach((v, i) => {
+        const p = document.getElementById(`vid-prob-${i}`).value.trim() || "（尚未填寫）";
+        const f = document.getElementById(`vid-fav-${i}`).value.trim() || "（尚未填寫）";
+        text += `\n${i + 1}. ${v.title}\n   - 解決的問題：${p}\n   - 最實用的功能：${f}\n`;
+      });
+      text += `\n⭐ 目前平台總分：${state.score} 分`;
+
+      const box = document.getElementById("summaryBox");
+      box.textContent = text;
+      box.classList.add("show");
+      document.getElementById("copySummaryBtn").style.display = "inline-flex";
+      markComplete("m3s2");
+      playTone("ok");
+      showToast("✅ 已整理心得摘要，可截圖或複製交作業！");
+    }
+
+    function copySummary() {
+      const text = document.getElementById("summaryBox").textContent;
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("📋 已複製心得摘要文字！");
+      } catch (e) {
+        showToast("請手動選取文字複製");
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // Initialize All Modules
+    // =========================================================================
+    function init() {
+      renderErrorQuiz();
+      renderRearrange();
+      renderFillQuiz();
+      shuffleTimeline();
+      resetClassify();
+      renderChatScene();
+      renderListenQ();
+      renderVocabSelfCheck();
+      renderVideoCards();
+      updateProgress();
+
+      if (!("speechSynthesis" in window)) {
+        const msg = document.getElementById("speechSupportMsg");
+        msg.className = "feedback show info";
+        msg.textContent = "目前瀏覽器不支援內建語音朗讀，請改用 Chrome／Edge／Safari 或搭配老師現場口唸。";
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
